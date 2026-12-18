@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="taskflow.client/taskflow.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="TaskFlow.Server/TaskFlow.Server.csproj" />
+</Solution>

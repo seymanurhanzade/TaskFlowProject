@@ -1,0 +1,29 @@
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+
+# Node / React
+**/node_modules/
+**/dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/appsettings.Development.json
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# NuGet packages
+packages/
+
+# Visual Studio user files
+*.slnLaunch.user
+*.user

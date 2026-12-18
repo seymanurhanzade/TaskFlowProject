@@ -1,0 +1,126 @@
+
+.rbc-event {
+    border: none;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    -webkit-box-shadow: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 2px 5px;
+    border-radius: 5px !important;
+    color: #fff;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+    
+}
+    .rbc-event.planlandi {
+        background-color: #fbf5ff !important;
+        color: #5b11a1 !important;
+        border: 1px solid #9b41d773 !important;
+    }
+    .rbc-event.devam-ediyor {
+        background-color: #fef7ec !important;
+        color: #8d3c14;
+        border: 1px solid #c59c5c !important;
+    }
+    .rbc-event.tamamlandi {
+        background-color: #bef1d6 !important;
+        color: #0c6f3a;
+        border: 1px solid #1c834961 !important;
+    }
+
+.rbc-day-slot .rbc-events-container {
+    margin-right: 0px !important;
+}
+.rbc-day-slot .rbc-event, .rbc-day-slot .rbc-background-event {
+    display: inline-block !important;
+}
+.sx-react-calendar-wrapper {
+    width: 100%;
+    height: 800px;
+    max-height: 90vh;
+}
+
+.rbc-month-view, .rbc-month-row .rbc-day-bg.rbc-today, .rbc-allday-cell .rbc-row-content, .rbc-day-slot {
+    background-color: #ffffff;
+}
+
+.rbc-header{
+    padding: 4px 5px !important;
+    background-color: #ffffff00;
+    border: none;
+    color: #000000;
+    font-weight: bold !important;
+}
+.rbc-current-time-indicator {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #595f5300;
+    pointer-events: none;
+}
+.rbc-day-slot.rbc-time-column.rbc-now.rbc-today, .rbc-time-view, .rbc-agenda-table {
+    background-color: #ffffff;
+}
+.rbc-off-range-bg {
+    background: rgb(230 230 230 / 24%) !important;
+}
+.rbc-date-cell {
+    margin-bottom: 3px;
+}
+    .rbc-date-cell.rbc-now.rbc-current .rbc-button-link {
+        border: solid #000000 2px;
+        background-color: #000000;
+        border-radius: 50px;
+        color: #ffffff;
+        width: 30px;
+        height: 30px;
+    }
+.rbc-time-view .rbc-row {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    min-height: auto !important;
+}
+.rbc-agenda-view table.rbc-agenda-table tr td {
+    border-left: 1px solid #dddddd00;
+}
+.rbc-agenda-view table.rbc-agenda-table tr{
+    transition: all 0.1s ease-in-out;
+}
+.rbc-agenda-view table.rbc-agenda-table tr:hover {
+    background-color: #6d3dd11c;
+}
+.rbc-agenda-view table.rbc-agenda-table .rbc-agenda-date-cell {
+    color: #5731a5;
+    font-weight: 600;
+    font-size: 15px;
+    border-left: none !important;
+}
+.rbc-agenda-view table.rbc-agenda-table .rbc-agenda-time-cell{
+    border-left: none !important;
+    padding: 8px 23px;
+}
+.rbc-agenda-view table.rbc-agenda-table .rbc-agenda-event-cell {
+    border-left: none !important;
+}
+    .rbc-agenda-view table.rbc-agenda-table .rbc-agenda-event-cell .agenda-event-title {
+        border-left: 3px solid #3d4fd1;
+        padding-left: 5px;
+    }
+
+.rbc-toolbar .rbc-btn-group button {
+    border-radius: 11px;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    font-weight: 600 !important;
+}
+    .rbc-toolbar .rbc-btn-group button.rbc-active {
+        background-color: black !important;
+        color: #ffffff !important;
+    }
+.rbc-toolbar .rbc-toolbar-label {
+    font-weight: 600;
+}

@@ -1,0 +1,596 @@
+.planner-page {
+    padding: 35px 40px;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+
+/* HEADER */
+
+.planner-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+    .planner-header h1 {
+        margin: 0;
+        color: #242437;
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    .planner-header p {
+        margin: 7px 0 0;
+        color: #9292a2;
+        font-size: 14px;
+    }
+
+.planner-add-btn {
+    border: none;
+    background: #6d3dd1;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .planner-add-btn:hover {
+        background: #5b2db8;
+    }
+
+
+/* DATES */
+
+.planner-dates {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #ececf2;
+    border-radius: 13px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+.planner-arrow {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e5e5ec;
+    background: white;
+    border-radius: 7px;
+    color: #777788;
+    cursor: pointer;
+}
+
+    .planner-arrow:hover {
+        color: #6d3dd1;
+    }
+
+.planner-date {
+    flex: 1;
+    min-width: 75px;
+    height: 65px;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #858595;
+}
+
+    .planner-date span {
+        font-size: 10px;
+    }
+
+    .planner-date strong {
+        margin-top: 3px;
+        font-size: 18px;
+        color: #363648;
+    }
+
+    .planner-date small {
+        font-size: 9px;
+    }
+
+    .planner-date.today {
+        background: #eee5ff;
+        color: #6d3dd1;
+    }
+
+        .planner-date.today strong {
+            color: #6d3dd1;
+        }
+
+        .planner-date.today b {
+            position: absolute;
+            bottom: -1px;
+            font-size: 8px;
+            font-weight: 600;
+            color: #6d3dd1;
+        }
+
+
+/* MAIN */
+
+.planner-main-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 20px;
+}
+
+.planner-card {
+    background: white;
+    border: 1px solid #ececf2;
+    border-radius: 13px;
+    padding: 23px;
+}
+
+
+/* CARD HEADER */
+
+.planner-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    .planner-card-header h2 {
+        margin: 0;
+        color: #303043;
+        font-size: 17px;
+    }
+
+    .planner-card-header p {
+        margin: 5px 0 0;
+        color: #9999a7;
+        font-size: 11px;
+    }
+
+.planner-completion {
+    color: #6d3dd1;
+    background: #eee5ff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* TIMELINE */
+
+.planner-timeline {
+    margin-top: 25px;
+}
+
+.timeline-row {
+    display: grid;
+    grid-template-columns: 50px 20px 1fr;
+    min-height: 92px;
+}
+
+.timeline-time {
+    color: #9999a7;
+    font-size: 10px;
+    padding-top: 4px;
+}
+
+.timeline-line {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+    .timeline-line::before {
+        content: "";
+        width: 1px;
+        height: 100%;
+        background: #e9e7ef;
+        position: absolute;
+        left: 50%;
+    }
+
+    .timeline-line span {
+        width: 9px;
+        height: 9px;
+        background: white;
+        border: 2px solid #7650dd;
+        border-radius: 50%;
+        position: relative;
+        z-index: 2;
+    }
+
+.timeline-row.completed .timeline-line span {
+    border-color: #26ae7b;
+}
+
+.timeline-task {
+    margin-left: 10px;
+    margin-bottom: 13px;
+    padding: 13px 15px;
+    background: #faf9fd;
+    border: 1px solid #efedf4;
+    border-radius: 9px;
+    display: grid;
+    grid-template-columns: 18px 1fr auto;
+    align-items: center;
+    gap: 10px;
+}
+
+    .timeline-task:hover {
+        border-color: #ddd3ef;
+        background: #fcfbff;
+    }
+
+.timeline-task-check {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #c9c8d1;
+    border-radius: 5px;
+}
+
+    .timeline-task-check.completed {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        background: #24ad7b;
+        color: white;
+        font-size: 8px;
+    }
+
+.timeline-task-info strong {
+    display: block;
+    color: #373749;
+    font-size: 12px;
+}
+
+.timeline-task-info span {
+    display: block;
+    margin-top: 4px;
+    color: #9999a7;
+    font-size: 10px;
+}
+
+.timeline-task-info small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    color: #aaaab4;
+    font-size: 9px;
+}
+
+.timeline-task-info.completed strong {
+    color: #a2a2ad;
+    text-decoration: line-through;
+}
+
+
+/* PRIORITY */
+
+.planner-task-priority {
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+}
+
+    .planner-task-priority.high {
+        background: #ffe5e5;
+        color: #df4c4c;
+    }
+
+    .planner-task-priority.medium {
+        background: #fff0d7;
+        color: #d38b18;
+    }
+
+    .planner-task-priority.low {
+        background: #def7eb;
+        color: #199a68;
+    }
+
+    .planner-task-priority.done {
+        background: #def7eb;
+        color: #199a68;
+    }
+
+
+/* ADD TO TIMELINE */
+
+.planner-add-timeline {
+    width: 100%;
+    border: 1px dashed #d8d0e9;
+    background: #fcfbff;
+    color: #6d3dd1;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+    .planner-add-timeline:hover {
+        background: #f7f3ff;
+    }
+
+
+/* RIGHT SIDE */
+
+.planner-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* SUMMARY */
+
+.summary-card {
+    padding-bottom: 20px;
+}
+
+.summary-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    background: #eee5ff;
+    color: #6d3dd1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.summary-progress {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 23px;
+}
+
+.summary-progress-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: conic-gradient( #7650dd 0deg 216deg, #eeeeF4 216deg 360deg );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .summary-progress-circle::after {
+        content: "";
+        position: absolute;
+    }
+
+    .summary-progress-circle strong {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #303043;
+        font-size: 17px;
+    }
+
+.summary-progress-info {
+    flex: 1;
+}
+
+    .summary-progress-info strong {
+        display: block;
+        color: #363648;
+        font-size: 12px;
+    }
+
+    .summary-progress-info span {
+        display: block;
+        margin-top: 5px;
+        color: #9999a7;
+        font-size: 10px;
+        line-height: 15px;
+    }
+
+
+/* SUMMARY STATS */
+
+.summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid #f0f0f4;
+    margin-top: 22px;
+    padding-top: 17px;
+}
+
+    .summary-stats div {
+        text-align: center;
+    }
+
+    .summary-stats strong {
+        display: block;
+        color: #363648;
+        font-size: 18px;
+    }
+
+    .summary-stats span {
+        display: block;
+        margin-top: 3px;
+        color: #9999a7;
+        font-size: 9px;
+    }
+
+
+/* FOCUS */
+
+.focus-card {
+    background: #faf8ff;
+    border-color: #e6ddf6;
+}
+
+.focus-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6d3dd1;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.focus-icon {
+    width: 28px;
+    height: 28px;
+    background: #eee5ff;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.focus-card h2 {
+    margin: 17px 0 7px;
+    color: #343446;
+    font-size: 14px;
+}
+
+.focus-card p {
+    margin: 0;
+    color: #9494a3;
+    font-size: 10px;
+    line-height: 15px;
+}
+
+.focus-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 17px;
+    padding-top: 13px;
+    border-top: 1px solid #e9e3f3;
+    color: #888899;
+    font-size: 9px;
+}
+
+    .focus-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+
+/* QUICK TASKS */
+
+.quick-icon {
+    color: #6d3dd1;
+    background: #eee5ff;
+    padding: 9px;
+    border-radius: 8px;
+}
+
+.quick-task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0f0f4;
+}
+
+    .quick-task:last-child {
+        border-bottom: none;
+    }
+
+.quick-check {
+    width: 15px;
+    height: 15px;
+    border: 1.5px solid #c9c8d1;
+    border-radius: 5px;
+}
+
+.quick-task div:nth-child(2) {
+    flex: 1;
+}
+
+.quick-task strong {
+    display: block;
+    color: #3a3a4c;
+    font-size: 11px;
+}
+
+.quick-task span {
+    display: block;
+    margin-top: 3px;
+    color: #9999a7;
+    font-size: 9px;
+}
+
+.quick-task button {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: #eee5ff;
+    color: #6d3dd1;
+    cursor: pointer;
+}
+
+    .quick-task button:hover {
+        background: #e3d8fa;
+    }
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .planner-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .planner-page {
+        padding: 25px 18px;
+    }
+
+    .planner-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .planner-dates {
+        overflow-x: auto;
+    }
+
+    .planner-date {
+        min-width: 65px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .planner-main-grid {
+        display: block;
+    }
+
+    .planner-right {
+        margin-top: 20px;
+    }
+
+    .timeline-task {
+        grid-template-columns: 18px 1fr;
+    }
+
+    .planner-task-priority {
+        display: none;
+    }
+}

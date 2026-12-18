@@ -1,0 +1,20 @@
+.register-terms {
+    margin-top: -3px;
+    margin-bottom: 22px;
+}
+
+    .register-terms label {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        color: #9292a2;
+        font-size: 12.5px;
+        line-height: 1.5;
+        cursor: pointer;
+    }
+
+    .register-terms input {
+        margin-top: 3px;
+        accent-color: #6d3dd1;
+        flex-shrink: 0;
+    }

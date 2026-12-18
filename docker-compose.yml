@@ -1,0 +1,65 @@
+
+services:
+  database:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: taskflow-database
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - bash -c 'echo > /dev/tcp/127.0.0.1/1433'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  server:
+    build:
+      context: .
+      dockerfile: TaskFlow.Server/Dockerfile
+    container_name: taskflow-server
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:8080
+
+      FrontendUrl: http://localhost:8081/
+
+      ConnectionStrings__DefaultConnection: "Server=database,1433;Database=TaskFlowDatabase;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;Encrypt=True"
+
+      Jwt__Issuer: TaskFlowAPI
+      Jwt__Audience: TaskFlowClient
+      Api__Key: ${JWT_KEY}
+
+      EmailSettings__Host: smtp.gmail.com
+      EmailSettings__Port: "587"
+      EmailSettings__EnableSSL: "true"
+      EmailSettings__UserName: ${EMAIL_USERNAME}
+      EmailSettings__Password: ${EMAIL_PASSWORD}
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  client:
+    build:
+      context: ./taskflow.client
+      dockerfile: Dockerfile
+    container_name: taskflow-client
+    ports:
+      - "8081:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
